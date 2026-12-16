@@ -7,11 +7,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
       - run: pip install playwright && playwright install --with-deps chromium
       - run: |
-          python -m http.server 8191 --bind 127.0.0.1 &
+          node frontend/serve.mjs &
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8191/ > /dev/null
-          python check.py
+          pnpm test
+      - run: |
+          export PORT=8194
+          docker compose up -d
+          curl --retry 5 --retry-all-errors -fsS http://127.0.0.1:8194/ > /dev/null
+          pnpm test

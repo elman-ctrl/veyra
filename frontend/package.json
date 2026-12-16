@@ -1,0 +1,7 @@
+{
+  "name": "@veyra/frontend",
+  "private": true,
+  "scripts": {
+    "build": "node --check src/watch.js && node --check src/store.js && node build.mjs"
+  }
+}
