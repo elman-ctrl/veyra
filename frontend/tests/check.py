@@ -8,6 +8,7 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport={"width":w,"height":920})
         page.set_default_timeout(3000)
         page.goto(base)
+        page.wait_for_selector('body[data-ready="true"]')
         page.evaluate("Promise.all(document.getAnimations().map(a=>a.finished))")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.inner_text("#price")=="$4,150"
@@ -26,19 +27,22 @@ with sync_playwright() as pw:
         page.click('[data-step="1"]')
         assert "$7,140" in page.inner_text("dialog")
         page.reload()
+        page.wait_for_selector('body[data-ready="true"]')
         assert page.inner_text("#count")=="2"
         page.click("#bag")
         page.click('[data-step="-1"]')
         page.click("#order")
         assert page.inner_text("#count")=="0"
         page.goto(base+"/?design=231#atelier")
+        page.wait_for_selector('body[data-ready="true"]')
         assert page.inner_text("#price")=="$3,570"
         assert "Bordeaux" in page.locator("#preview svg").get_attribute("aria-label")
         if w == 1440:
             for m, case in enumerate([900, 0, 650]):
                 for d in range(4):
                     for b, strap in enumerate([450, 120, 0]):
-                        page.evaluate("c => choose(c)", [m, d, b])
+                        for group, choice in enumerate([m,d,b]):
+                            page.locator(f"#group{group} button").nth(choice).click()
                         assert page.inner_text("#price") == f"${2800+case+strap:,}"
                         assert page.locator("#preview svg").count() == 1
         print(w,"passed")

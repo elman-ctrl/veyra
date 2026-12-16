@@ -1,10 +1,7 @@
 services:
-  storefront:
+  web:
     image: nginx:alpine
     ports:
       - "127.0.0.1:${PORT:-8191}:80"
     volumes:
-      - ./template/index.html:/usr/share/nginx/html/index.html:ro
-      - ./frontend/src/watch.js:/usr/share/nginx/html/watch.js:ro
-      - ./frontend/src/store.js:/usr/share/nginx/html/store.js:ro
-      - ./frontend/src/style.css:/usr/share/nginx/html/style.css:ro
+      - ./frontend/out:/usr/share/nginx/html:ro

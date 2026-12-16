@@ -1,3 +1,6 @@
+import { watch, price, describe } from "../lib/watch";
+import { metals, bands, faces, options, presets } from "../data/catalog";
+import { storeBag } from "../services/storage";
 const $ = (s) => document.querySelector(s);
 const money = (n) =>
   new Intl.NumberFormat("en-US", {
@@ -97,7 +100,7 @@ function persist() {
   $("#count").textContent = Object.values(cart).reduce((a, b) => a + b, 0);
   $("#add").disabled = cart[selection.join("")] === 20;
   try {
-    localStorage.setItem("veyra-bag", JSON.stringify(cart));
+    storeBag(cart);
   } catch {}
 }
 const dialog = $("dialog");
@@ -152,3 +155,5 @@ $("#items").onclick = (e) => {
 feature(0);
 choose(selection);
 persist();
+
+document.body.dataset.ready = "true";

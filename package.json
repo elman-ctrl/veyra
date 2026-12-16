@@ -2,10 +2,13 @@
   "name": "veyra",
   "private": true,
   "packageManager": "pnpm@10.28.2",
-  "engines": {"node": ">=22"},
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "build": "pnpm --filter @veyra/frontend build",
-    "dev": "pnpm build && node --env-file-if-exists=.env frontend/serve.mjs",
-    "test": "python frontend/tests/check.py"
+    "build": "pnpm --dir frontend build",
+    "dev": "pnpm --dir frontend dev",
+    "test": "python frontend/tests/check.py",
+    "lint": "pnpm --dir frontend lint"
   }
 }

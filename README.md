@@ -15,9 +15,9 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [the storefront](http://127.0.0.1:8191). The client has no third-party runtime dependencies. Run `pnpm build` to assemble the static site in `frontend/dist` after source edits.
+Open [the storefront](http://127.0.0.1:8191). The Next.js App Router produces a static export. Run `pnpm build` to assemble the static site in `frontend/out` after source edits.
 
-Alternatively, run `docker compose up -d` to serve the template and frontend assets directly through Nginx. Use `docker compose down` to stop it. Run one server at a time. Both use port 8191 by default. Copy `.env.example` to `.env` to change PORT. Export the same PORT in the test terminal when using a custom port.
+After building, run `docker compose up -d` to serve the static export through Nginx. Use `docker compose down` to stop it. Run one server at a time. Both use port 8191 by default. Copy `.env.example` to `.env` to change the Docker port. Export the same PORT in the test terminal when using a custom port.
 
 ## Explore the collection
 
@@ -34,8 +34,8 @@ Alternatively, run `docker compose up -d` to serve the template and frontend ass
 
 ## Implementation
 
-- [watch.js](frontend/src/watch.js) generates the vector components with unique gradient IDs for each instance. Case and strap premiums determine price. Dial colors are included.
-- [store.js](frontend/src/store.js) validates design keys and persisted quantities, updates the configurator and manages the native bag dialog.
+- [watch.js](frontend/lib/watch.js) generates the vector components with unique gradient IDs for each instance. Case and strap premiums determine price. Dial colors are included.
+- [store.js](frontend/components/interactions.js) validates design keys and persisted quantities, updates the configurator and manages the native bag dialog.
 - [check.py](frontend/tests/check.py) runs Chromium checks at 320, 390 and 1440 pixels. It verifies all 36 price combinations, preset selection, design links, quantity updates, persistence and simulated checkout.
 
 With the server running, use a second terminal to run `python -m pip install playwright`, `python -m playwright install chromium` and `pnpm test`. Set CAPTURE=1 to regenerate the screenshots.

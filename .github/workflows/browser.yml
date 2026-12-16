@@ -15,10 +15,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
       - run: pnpm build
       - run: pip install playwright && playwright install --with-deps chromium
       - run: |
-          node frontend/serve.mjs &
+          python -m http.server 8191 --bind 127.0.0.1 --directory frontend/out &
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8191/ > /dev/null
           pnpm test
       - run: |
@@ -26,3 +27,4 @@ jobs:
           docker compose up -d
           curl --retry 5 --retry-all-errors -fsS http://127.0.0.1:8194/ > /dev/null
           pnpm test
+
